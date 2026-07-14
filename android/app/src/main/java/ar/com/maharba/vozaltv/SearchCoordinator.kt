@@ -3,6 +3,8 @@ package ar.com.maharba.vozaltv
 import android.content.Context
 import io.rebble.pebblekit2.client.DefaultPebbleSender
 import io.rebble.pebblekit2.common.model.PebbleDictionaryItem
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.util.concurrent.atomic.AtomicReference
 
 class SearchCoordinator(private val context: Context) {
@@ -18,7 +20,9 @@ class SearchCoordinator(private val context: Context) {
         }
         sendState(Protocol.SEARCHING, query)
         runCatching {
-            val results = search.search(query, config.apiKey)
+            val results = withContext(Dispatchers.IO) {
+                search.search(query, config.apiKey)
+            }
             val decision = ResultDecider.decide(query, results)
             when {
                 decision.direct != null -> play(decision.direct)
@@ -37,11 +41,17 @@ class SearchCoordinator(private val context: Context) {
     }
 
     suspend fun testTv(videoId: String = "dQw4w9WgXcQ") {
-        tv.play(config.tvAddress, config.pairingCode, videoId)
+        withContext(Dispatchers.IO) {
+            tv.play(config.tvAddress, config.pairingCode, videoId)
+        }
     }
 
     private suspend fun play(video: VideoResult) {
-        runCatching { tv.play(config.tvAddress, config.pairingCode, video.id) }
+        runCatching {
+            withContext(Dispatchers.IO) {
+                tv.play(config.tvAddress, config.pairingCode, video.id)
+            }
+        }
             .onSuccess {
                 pending.set(emptyList())
                 sendState(Protocol.PLAYING, video.title.take(90))
