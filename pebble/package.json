@@ -1,0 +1,24 @@
+{
+  "name": "voz-al-tv",
+  "author": "MaharBa264",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Voz al TV",
+    "uuid": "0de45a1a-c121-4e7d-9a39-e106a89a7ce1",
+    "sdkVersion": "3",
+    "targetPlatforms": ["basalt"],
+    "watchapp": { "watchface": false },
+    "resources": { "media": [] },
+    "companionApp": {
+      "android": {
+        "url": "https://github.com/MaharBa264/pebble-youtube-remote",
+        "apps": [
+          { "package": "ar.com.maharba.vozaltv" }
+        ]
+      }
+    }
+  }
+}
+
