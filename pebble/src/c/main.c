@@ -53,7 +53,7 @@ static void dictation_callback(DictationSession *session,
       snprintf(message, sizeof(message), "No pude contactar al telefono");
       render();
     }
-  } else if (status != DictationSessionStatusUserCanceled) {
+  } else if (status != DictationSessionStatusFailureTranscriptionRejected) {
     state = ERROR;
     snprintf(message, sizeof(message), "No entendi la voz (%d)", (int)status);
     render();
