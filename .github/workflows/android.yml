@@ -15,6 +15,11 @@ jobs:
           java-version: '17'
           cache: gradle
       - uses: android-actions/setup-android@v3
+      - name: Restore stable debug signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: voz-al-tv-debug-keystore-v1
       - name: Build and test
         working-directory: android
         run: ./gradlew :app:testDebugUnitTest :app:assembleDebug :tv:assembleDebug
